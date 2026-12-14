@@ -1,9 +1,9 @@
 # PyMsOfa
 
-[![arXiv](https://img.shields.io/badge/arxiv-2310.08673-b31b1b.svg)](https://arxiv.org/abs/2310.08673) | [Paper](https://doi.org/10.1088/1674-4527/ad0499) | ![Python](https://img.shields.io/badge/Python-3.8%2B-green.svg) | ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+[![arXiv](https://img.shields.io/badge/arxiv-2310.08673-b31b1b.svg)](https://arxiv.org/abs/2310.08673) | [Paper](https://doi.org/10.1088/1674-4527/ad0499) | ![Python](https://img.shields.io/badge/Python-3.8%2B-green.svg) | ![License](https://img.shields.io/badge/license-SOFA%2BMIT-blue.svg)
 
 `PyMsOfa` is a Python package for the **Standards of Fundamental Astronomy
-(SOFA)** service of the International Astronomical Union (IAU).  It implements
+(SOFA)** software of the International Astronomical Union (IAU).  It implements
 all **247** SOFA routines and is based on the SOFA release of **2023 October 11**.
 
 **Version 2.x is a complete rewrite in pure Python / NumPy.**
@@ -138,7 +138,7 @@ no `None` placeholders anywhere in the public API.
 If you need the old behaviour, pin the previous release:
 
 ```bash
-pip install PyMsOfa
+pip install "PyMsOfa==1.1.6"
 ```
 
 ## Applications
@@ -149,17 +149,34 @@ the Closeby Habitable Exoplanet Survey
 themes of black holes and dark matter related to astrometric calculations and
 other fields.
 
+## Running the tests
+
+```bash
+pip install pytest numpy
+python -m pytest tests -q
+```
+
+A healthy run ends with `398 passed`.  The tests check PyMsOfa against the
+official SOFA C reference (`t_sofa_c.c`):
+
+- `tests/test_PyMsOfa.py` — per-routine checks generated from the C reference.
+- `tests/test_manual.py` — routines whose C test shape the generator does not
+  handle (reset constants, error paths, ASTROM in-place, light deflection).
+- `tests/test_vectorized.py` — a vectorised-input check for every vectorised
+  routine.
+
 ## Licence and acknowledgement
 
-This product is a derived work of the IAU SOFA service; see NOTICE.
+This product is a derived work of the IAU SOFA software; see NOTICE.
 
-`PyMsOfa` is **not** a part of the SOFA routines; it is an independent Python
-implementation of the algorithms published by the IAU SOFA Board.  It is
-neither distributed, supported nor endorsed by the International Astronomical
-Union.
+The 247 core routines are a direct translation of the SOFA algorithms and are
+distributed under the SOFA software license (see NOTICE).  The extension module
+(`PyMsOfa_extension`) is released under the MIT license.  `PyMsOfa` is **not** a
+part of the SOFA routines, and it is neither distributed, supported nor endorsed
+by the International Astronomical Union.
 
-In addition to `PyMsOfa`'s MIT licence, any use of this module should comply
-with [SOFA's licence and terms of use](http://www.iausofa.org/tandc.html).
+In addition to the above, any use of this module should comply with
+[SOFA's licence and terms of use](http://www.iausofa.org/tandc.html).
 Especially, but not exclusively, any published work or commercial product
 including results achieved by using `PyMsOfa` shall acknowledge that the SOFA
 algorithms were used to obtain those results.
