@@ -38,6 +38,11 @@ Notes
   precession pA), imported from :mod:`PyMsOfa_earth_attitude`.
 * CIP/CIO series coefficients are in **microarcsecond** (converted with
   ``1e-6 * DAS2R``).
+
+Disclaimer
+----------
+This module was generated with the assistance of a large language model (LLM)
+and has been reviewed and validated against SOFA reference values.
 * The CIO locator ``s`` is evaluated through the compact ``s + XY/2``
   series (mirroring ``iauS06``) and corrected by ``-X*Y/2``.
 
