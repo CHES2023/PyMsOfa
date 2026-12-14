@@ -8,6 +8,11 @@ dist/
 wheels/
 *.whl
 
+# compiled binaries (v1 C library build output)
+*.so
+*.dll
+*.dylib
+
 # environments
 .venv/
 venv/
