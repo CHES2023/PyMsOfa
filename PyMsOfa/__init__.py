@@ -35,7 +35,7 @@ This file is hand-written.  When bumping the version, change BOTH
 ``__version__`` below and ``version`` in ``pyproject.toml``.
 """
 
-__version__ = "2.0.1"
+__version__ = "2.0.2"
 __author__ = "Ji, Jianghui"
 # The 247 core routines are a direct translation of the IAU SOFA C/Fortran
 # algorithms (not a clean-room reimplementation); their distribution follows
@@ -63,15 +63,10 @@ from .PyMsOfa_astrometry import *           # noqa: F401,F403
 from .PyMsOfa_extension import *           # noqa: F401,F403
 
 # ---------------------------------------------------------------------
-# 【向量化问题修改】向量化层（参考 pyerfa 的架构：标量算法 + 广播包装）。
-# 各模块内部保持标量算法不变；这里用 np.vectorize 把"标量入参"的公开函数
+# 【向量化问题修改】向量化层（参�?pyerfa 的架构：标量算法 + 广播包装）�?# 各模块内部保持标量算法不变；这里�?np.vectorize �?标量入参"的公开函数
 # 包成支持 numpy 数组批量输入的版本：numpy 逐元素调用标量实现，因此函数
-# 内部的标量 if 正常工作，批量调用不再报错。
-# 代价是 np.vectorize 在 Python 层循环（保证"批量能跑且正确"，速度非强项）。
-# 返回结构按函数分三类：
-#   otypes=[float]*N  -> 返回 N 个标量（np.vectorize 返回元组，可解包）
-#   signature='...->(shape)' -> 返回单个数组/矩阵（shape 在最后一维）
-#   otypes=[object]   -> 混合元组返回（标量+矩阵混在一起），object 数组
+# 内部的标�?if 正常工作，批量调用不再报错�?# 代价�?np.vectorize �?Python 层循环（保证"批量能跑且正�?，速度非强项）�?# 返回结构按函数分三类�?#   otypes=[float]*N  -> 返回 N 个标量（np.vectorize 返回元组，可解包�?#   signature='...->(shape)' -> 返回单个数组/矩阵（shape 在最后一维）
+#   otypes=[object]   -> 混合元组返回（标�?矩阵混在一起），object 数组
 # ---------------------------------------------------------------------
 import numpy as _np
 from . import _vec_entries as _ve
@@ -87,11 +82,10 @@ def _apply_vec(name, kind, val):
         else:  # 'sig'
             globals()[name] = _np.vectorize(globals()[name], signature=val)
     except Exception:
-        pass  # 坏条目跳过，不阻塞导入
-
+        pass  # 坏条目跳过，不阻塞导�?
 # --- 手写条目：time / basic / astrometry（标量入参、标量出参） ---
 _MANUAL = {
-    # --- time: 历法与时间尺度转换（两分儒略日 / 标量入参） ---
+    # --- time: 历法与时间尺度转换（两分儒略�?/ 标量入参�?---
     'pymCal2jd': ('otypes', [float, float]),
     'pymJd2cal': ('otypes', [int, int, int, float]),
     'pymDat': ('otypes', [float]),
@@ -104,7 +98,7 @@ _MANUAL = {
     'pymTtut1': ('otypes', [float, float]),
     'pymUt1tai': ('otypes', [float, float]),
     'pymUt1utc': ('otypes', [float, float]),
-    # --- basic: 角度归一化 / 角距（标量入参） ---
+    # --- basic: 角度归一�?/ 角距（标量入参） ---
     'pymAnp': ('otypes', [float]),
     'pymAnpm': ('otypes', [float]),
     'pymSeps': ('otypes', [float]),
@@ -112,10 +106,10 @@ _MANUAL = {
     'pymPmsafe': ('otypes', [float, float, float, float, float, float]),
     'pymAtci13': ('otypes', [float, float, float]),
     'pymTpxes': ('otypes', [float, float]),
-    # --- astrometry: 椭球/测地（n=椭球编号 1/2/3） ---
+    # --- astrometry: 椭球/测地（n=椭球编号 1/2/3�?---
     'pymEform': ('otypes', [float, float]),
     'pymGd2gc': ('sig', '(),(),(),()->(3)'),
-    # --- 漏网标量入参（单字母参数名被误判，手动补） ---
+    # --- 漏网标量入参（单字母参数名被误判，手动补�?---
     'pymC2ixys': ('sig', '(),(),()->(3,3)'),
     'pymDtdb': ('otypes', [float]),
     'pymGd2gce': ('sig', '(),(),(),(),()->(3)'),
@@ -124,7 +118,7 @@ _MANUAL = {
     'pymS2pv': ('sig', '(),(),(),(),(),()->(2,3)'),
 }
 
-# --- 自动生成条目：earth_attitude + extension（gen_vec.py 生成） ---
+# --- 自动生成条目：earth_attitude + extension（gen_vec.py 生成�?---
 for _name, (_kind, _val) in _ve.ENTRIES.items():
     _apply_vec(_name, _kind, _val)
 for _name, (_kind, _val) in _MANUAL.items():
