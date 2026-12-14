@@ -1,6 +1,6 @@
 # PyMsOfa
 
-This package is a Python package for the Standards of Fundamental Astronomy (SOFA) service of the International Astronomical Union (IAU). It implements the python package PyMsOfa for SOFA service in three ways:
+This package is a Python package for the Standards of Fundamental Astronomy (SOFA) software of the International Astronomical Union (IAU). It implements the python package PyMsOfa for SOFA software in three ways:
 
 (1) a python wrapper package based on a foreign function library for Python (ctypes),
 
@@ -8,7 +8,7 @@ This package is a Python package for the Standards of Fundamental Astronomy (SOF
 
 (3) a python package directly written in pure python codes from SOFA subroutines.
 
-It implements all 247 functions in the SOFA service and is based on the latest version released on Oct 11, 2023.
+It implements all 247 functions in the SOFA software and is based on the latest version released on Oct 11, 2023.
 
 This Python package can be suitable for the astrometric detection of habitable planets of the Closeby Habitable Exoplanet Survey ([CHES](https://doi.org/10.1088/1674-4527/ac77e4)) mission and for the frontier themes of black holes and dark matter related to astrometric calculations and other fields.
 

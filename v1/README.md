@@ -1,7 +1,7 @@
 # PyMsOfa
 [![arXiv](https://img.shields.io/badge/arxiv-2310.08673-b31b1b.svg)](https://arxiv.org/abs/2310.08673) | [Paper](https://doi.org/10.1088/1674-4527/ad0499) | ![Python](https://img.shields.io/badge/Python-3.0-green.svg)|[![PyPI version](https://badge.fury.io/py/PyMsOfa.svg)](https://badge.fury.io/py/PyMsOfa)|[![zenodo](https://img.shields.io/badge/zenodo-10052216-blue.svg)](https://zenodo.org/records/10052216)|[![NADC](https://img.shields.io/badge/NADC-101346-3d59ab.svg)](https://nadc.china-vo.org/res/r101346/)|[![ASCL](https://img.shields.io/badge/ASCL-2312.018-262255.svg)](https://ascl.net/2312.018)|
 
-This package is a Python package for the Standards of Fundamental Astronomy (SOFA) service of the International Astronomical Union (IAU). It implements the python package PyMsOfa for SOFA service in three ways: 
+This package is a Python package for the Standards of Fundamental Astronomy (SOFA) software of the International Astronomical Union (IAU). It implements the python package PyMsOfa for SOFA software in three ways: 
 
 (1) a python wrapper package based on a foreign function library for Python (ctypes), 
 
@@ -9,17 +9,15 @@ This package is a Python package for the Standards of Fundamental Astronomy (SOF
 
 (3) a python package directly written in pure python codes from SOFA subroutines. 
 
-It implements all 247 functions in the SOFA service and is based on the latest version released on Oct 11, 2023.
+It implements all 247 functions in the SOFA software and is based on the latest version released on Oct 11, 2023.
 
 This Python package can be suitable for the astrometric detection of habitable planets of the Closeby Habitable Exoplanet Survey ([CHES](https://doi.org/10.1088/1674-4527/ac77e4)) mission and for the frontier themes of black holes and dark matter related to astrometric calculations and other fields.
 
 ## Structure
 ```
 ├─ C
-    ├─makefile			#makefile
-    ├─sofa.h			#header file
-    ├─sofa_a.c			#integrated all 247 routines in SOFA service 
-    ├─sofam.h			#header file
+    ├─makefile			#builds libsofa_c.so from the official SOFA C source
+    ├─README.md		#instructions: download the SOFA C source first
 ├─ Example
     ├─Application in CHES	               
     	├─Fig4.png		#Figure 4 in paper
@@ -55,7 +53,8 @@ This Python package can be suitable for the astrometric detection of habitable p
 
 ## Installation
 
-Put the files in the C folder in the same directory.
+First download the SOFA C source from <http://www.iausofa.org/>, then copy
+`sofa.h`, `sofam.h` and the `*.c` files into the `C` folder (see `C/README.md`).
 
 ### For windows
 
@@ -97,6 +96,8 @@ PyMsOfa is a Python module for accessing the [International Astronomical Union](
 PyMsOfa is not a part of SOFA routines but a Python package for the SOFA C library. Thus, no calculations are made into the PyMsOfa package based on ctypes and cffi interface, which are all delegated to the underlying SOFA C library.
 
 PyMsOfa is neither distributed, supported nor endorsed by the International Astronomical Union. In addition to PyMsOfa’s license, any use of this module should comply with [SOFA’s license and terms of use](http://www.iausofa.org/tandc.html). Especially, but not exclusively, any published work or commercial products including results achieved by using PyMsOfa shall acknowledge that the SOFA software was used to obtain those results.
+
+**License note:** the MIT license in `LICENSE.md` applies **only** to PyMsOfa’s own Python code (the `ctypes`/`cffi`/`python` wrappers). The SOFA C source is **not redistributed** in this repository: users must download it from the SOFA website and build the shared library themselves (see `C/README.md`); that C source is governed by SOFA’s own license.
 
 
 ## Citation
